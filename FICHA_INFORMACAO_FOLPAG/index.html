@@ -55,7 +55,7 @@
   td.valor{width:9rem}
   td.valor input{min-height:2.4rem}
   .tipo{font-size:.78rem;font-weight:700;padding:.1rem .45rem;border-radius:99px}
-  .tipo.p{background:#E3F3E9;color:var(--verde)} .tipo.d{background:var(--alerta-fundo);color:var(--alerta)}
+  .tipo.b{background:var(--ouro-claro);color:#7A5C12} .tipo.p{background:#E3F3E9;color:var(--verde)} .tipo.d{background:var(--alerta-fundo);color:var(--alerta)}
   .habitual{font-size:.75rem;color:#7A5C12;background:var(--ouro-claro);border:1px solid var(--ouro);border-radius:99px;padding:0 .4rem;margin-left:.35rem;white-space:nowrap}
   .tabela-rolagem{overflow-x:auto}
   button{font:inherit;font-weight:700;border-radius:var(--raio);padding:.65rem 1.1rem;cursor:pointer;border:2px solid var(--azul);background:var(--azul);color:#fff}
@@ -156,10 +156,10 @@
       </table>
     </div>
 
-    <h3 style="margin-top:1.5rem">Nova verba (não consta na lista)</h3>
-    <p class="ajuda">Descreva do que se trata. O escritório confere o enquadramento antes de lançar.</p>
+    <h3 style="margin-top:1.5rem">Verba que não consta na ficha</h3>
+    <p class="ajuda">Se a verba não estiver na lista acima, digite o nome dela, informe se é provento, desconto ou benefício e o valor ou a quantidade. O escritório confere o enquadramento antes de lançar.</p>
     <div id="novasVerbas"></div>
-    <button type="button" class="sec" id="addNova">+ Adicionar nova verba</button>
+    <button type="button" class="sec" id="addNova">+ Incluir verba que não consta na ficha</button>
 
     <h3 style="margin-top:1.5rem">Ocorrências do mês</h3>
     <div class="grade" style="margin-top:.5rem">
@@ -262,29 +262,33 @@ const VERBAS = [
   {cod:"101", nome:"Horas extras 50%", tipo:"p", un:"horas"},
   {cod:"102", nome:"Horas extras 100%", tipo:"p", un:"horas"},
   {cod:"110", nome:"Adicional noturno", tipo:"p", un:"horas"},
-  {cod:"120", nome:"Comissão sobre vendas", tipo:"p", un:"R$"},
-  {cod:"130", nome:"Prêmio / gratificação", tipo:"p", un:"R$"},
-  {cod:"140", nome:"Quebra de caixa", tipo:"p", un:"R$"},
-  {cod:"201", nome:"Faltas injustificadas", tipo:"d", un:"dias"},
-  {cod:"202", nome:"Atrasos", tipo:"d", un:"horas"},
-  {cod:"210", nome:"Adiantamento salarial", tipo:"d", un:"R$"},
-  {cod:"220", nome:"Convênio farmácia", tipo:"d", un:"R$"},
-  {cod:"230", nome:"Vale-refeição (coparticipação)", tipo:"d", un:"R$"},
-  {cod:"240", nome:"Pensão alimentícia", tipo:"d", un:"R$"}
+  {cod:"120", nome:"Comissão", tipo:"p", un:"R$"},
+  {cod:"125", nome:"Produção", tipo:"p", un:"R$"},
+  {cod:"130", nome:"Insalubridade (grau 10, 20 ou 40%)", tipo:"p", un:"%"},
+  {cod:"135", nome:"Periculosidade (30%)", tipo:"p", un:"%"},
+  {cod:"140", nome:"Prêmio / gratificação", tipo:"p", un:"R$"},
+  {cod:"201", nome:"Vale-transporte", tipo:"b", un:"dias"},
+  {cod:"202", nome:"Vale-alimentação", tipo:"b", un:"dias"},
+  {cod:"301", nome:"Faltas injustificadas", tipo:"d", un:"dias"},
+  {cod:"302", nome:"Atrasos", tipo:"d", un:"horas"},
+  {cod:"310", nome:"Adiantamento salarial", tipo:"d", un:"R$"},
+  {cod:"320", nome:"Convênio farmácia", tipo:"d", un:"R$"}
 ];
 
 const FUNCIONARIOS = [
-  {mat:"0001", nome:"Ana Beatriz Souza Lima", funcao:"Gerente de Loja", cbo:"1414-10", setor:"Administração", adm:"2019-02-03", sal:4200, jornada:"44h semanais", vt:"Não", dep:2, hab:["120","130","210"]},
-  {mat:"0002", nome:"Carlos Eduardo Ramos", funcao:"Padeiro", cbo:"8483-05", setor:"Produção", adm:"2020-06-15", sal:2350, jornada:"44h semanais", vt:"Sim", dep:1, hab:["101","110","201"]},
-  {mat:"0003", nome:"Fernanda Alves Costa", funcao:"Confeiteira", cbo:"8483-10", setor:"Produção", adm:"2021-09-01", sal:2280, jornada:"44h semanais", vt:"Sim", dep:0, hab:["101","102","220"]},
-  {mat:"0004", nome:"José Ricardo Melo", funcao:"Auxiliar de Padeiro", cbo:"8483-25", setor:"Produção", adm:"2022-01-10", sal:1750, jornada:"44h semanais", vt:"Sim", dep:3, hab:["110","201","202","240"]},
-  {mat:"0005", nome:"Mariana Torres Nunes", funcao:"Atendente", cbo:"5211-40", setor:"Loja", adm:"2022-04-05", sal:1700, jornada:"44h semanais", vt:"Sim", dep:0, hab:["120","202"]},
-  {mat:"0006", nome:"Paulo Henrique Dias", funcao:"Motorista Entregador", cbo:"7823-10", setor:"Logística", adm:"2021-07-20", sal:2100, jornada:"44h semanais", vt:"Não", dep:1, hab:["101","102","210"]},
-  {mat:"0007", nome:"Juliana Martins Rocha", funcao:"Operadora de Caixa", cbo:"4211-25", setor:"Loja", adm:"2023-03-12", sal:1720, jornada:"44h semanais", vt:"Sim", dep:1, hab:["140","230"]},
-  {mat:"0008", nome:"Roberto Silva Andrade", funcao:"Auxiliar de Limpeza", cbo:"5143-20", setor:"Serviços Gerais", adm:"2023-05-02", sal:1700, jornada:"44h semanais", vt:"Sim", dep:0, hab:["201"]},
-  {mat:"0009", nome:"Luciana Freitas Barros", funcao:"Assistente Administrativa", cbo:"4110-10", setor:"Administração", adm:"2020-08-18", sal:2600, jornada:"40h semanais", vt:"Não", dep:2, hab:["130","220","230"]},
-  {mat:"0010", nome:"Thiago Gomes Pereira", funcao:"Repositor", cbo:"5211-25", setor:"Loja", adm:"2024-11-07", sal:1750, jornada:"44h semanais", vt:"Sim", dep:0, hab:["101","202"]}
+  {mat:"0001", nome:"Ana Beatriz Souza Lima", funcao:"Gerente de Loja", cbo:"1414-10", setor:"Administração", adm:"2019-02-03", sal:4200, jornada:"44h semanais", vt:"Não", dep:2, hab:["120","140","310","202"]},
+  {mat:"0002", nome:"Carlos Eduardo Ramos", funcao:"Padeiro", cbo:"8483-05", setor:"Produção", adm:"2020-06-15", sal:2350, jornada:"44h semanais", vt:"Sim", dep:1, hab:["101","110","130","201","202","301"]},
+  {mat:"0003", nome:"Fernanda Alves Costa", funcao:"Confeiteira", cbo:"8483-10", setor:"Produção", adm:"2021-09-01", sal:2280, jornada:"44h semanais", vt:"Sim", dep:0, hab:["101","102","130","201","202","320"]},
+  {mat:"0004", nome:"José Ricardo Melo", funcao:"Auxiliar de Padeiro", cbo:"8483-25", setor:"Produção", adm:"2022-01-10", sal:1750, jornada:"44h semanais", vt:"Sim", dep:3, hab:["110","130","201","202","301","302"]},
+  {mat:"0005", nome:"Mariana Torres Nunes", funcao:"Atendente", cbo:"5211-40", setor:"Loja", adm:"2022-04-05", sal:1700, jornada:"44h semanais", vt:"Sim", dep:0, hab:["120","201","202","302"]},
+  {mat:"0006", nome:"Paulo Henrique Dias", funcao:"Motorista Entregador", cbo:"7823-10", setor:"Logística", adm:"2021-07-20", sal:2100, jornada:"44h semanais", vt:"Não", dep:1, hab:["101","102","135","202","310"]},
+  {mat:"0007", nome:"Juliana Martins Rocha", funcao:"Operadora de Caixa", cbo:"4211-25", setor:"Loja", adm:"2023-03-12", sal:1720, jornada:"44h semanais", vt:"Sim", dep:1, hab:["120","201","202"]},
+  {mat:"0008", nome:"Roberto Silva Andrade", funcao:"Auxiliar de Limpeza", cbo:"5143-20", setor:"Serviços Gerais", adm:"2023-05-02", sal:1700, jornada:"44h semanais", vt:"Sim", dep:0, hab:["130","201","202","301"]},
+  {mat:"0009", nome:"Luciana Freitas Barros", funcao:"Assistente Administrativa", cbo:"4110-10", setor:"Administração", adm:"2020-08-18", sal:2600, jornada:"40h semanais", vt:"Não", dep:2, hab:["140","202","320"]},
+  {mat:"0010", nome:"Thiago Gomes Pereira", funcao:"Repositor", cbo:"5211-25", setor:"Loja", adm:"2024-11-07", sal:1750, jornada:"44h semanais", vt:"Sim", dep:0, hab:["101","125","201","202","302"]}
 ];
+
+const ROT = {p:"Provento", d:"Desconto", b:"Benefício"};
 
 /* ===== UTILITÁRIOS ===== */
 const $ = id => document.getElementById(id);
@@ -319,7 +323,7 @@ function montarTabela(f){
     <tr>
       <td class="cod">${v.cod}</td>
       <td>${v.nome}${f.hab.includes(v.cod) ? '<span class="habitual">habitual</span>' : ''}</td>
-      <td><span class="tipo ${v.tipo}">${v.tipo==="p"?"Provento":"Desconto"}</span></td>
+      <td><span class="tipo ${v.tipo}">${ROT[v.tipo]}</span></td>
       <td class="valor"><input type="number" min="0" step="0.01" inputmode="decimal" data-cod="${v.cod}" aria-label="${v.nome} em ${v.un}" placeholder="${v.un}"></td>
     </tr>`).join("");
 }
@@ -328,8 +332,8 @@ function linhaNova(d={}){
   const div = document.createElement("div");
   div.className = "nova-verba";
   div.innerHTML = `
-    <input type="text" placeholder="Do que se trata (ex.: ajuda de custo de viagem)" aria-label="Descrição da nova verba" value="${esc(d.descricao||"")}">
-    <select aria-label="Tipo da nova verba"><option value="Provento">Provento</option><option value="Desconto">Desconto</option></select>
+    <input type="text" placeholder="Digite a verba (ex.: ajuda de custo, salário-família)" aria-label="Nome da verba que não consta na ficha" value="${esc(d.descricao||"")}">
+    <select aria-label="Tipo da nova verba"><option value="Provento">Provento</option><option value="Desconto">Desconto</option><option value="Benefício">Benefício</option></select>
     <input type="text" placeholder="Valor ou quantidade" aria-label="Valor ou quantidade" value="${esc(d.valor||"")}">
     <button type="button" class="perigo" aria-label="Remover nova verba">Remover</button>`;
   if (d.tipo) div.querySelector("select").value = d.tipo;
@@ -372,7 +376,7 @@ $("incluir").onclick = () => {
   const f = funcAtual(); if (!f) return;
   const verbas = [...document.querySelectorAll("#tabVerbas input")]
     .filter(i => i.value !== "" && Number(i.value) > 0)
-    .map(i => { const v = VERBAS.find(x => x.cod === i.dataset.cod); return {cod:v.cod, nome:v.nome, tipo:v.tipo==="p"?"Provento":"Desconto", unidade:v.un, valor:Number(i.value)}; });
+    .map(i => { const v = VERBAS.find(x => x.cod === i.dataset.cod); return {cod:v.cod, nome:v.nome, tipo:ROT[v.tipo], unidade:v.un, valor:Number(i.value)}; });
   const novas = [...document.querySelectorAll(".nova-verba")].map(d => {
     const [desc, val] = d.querySelectorAll("input");
     return {descricao:desc.value.trim(), tipo:d.querySelector("select").value, valor:val.value.trim()};
@@ -391,8 +395,8 @@ $("incluir").onclick = () => {
 };
 
 function descreverItem(it){
-  const linhas = it.verbas.map(v => `${v.cod} ${v.nome}: ${v.unidade==="R$" ? brl(v.valor) : v.valor + " " + v.unidade}`);
-  it.novas.forEach(n => linhas.push(`NOVA VERBA (${n.tipo}): ${n.descricao}${n.valor ? " · " + n.valor : ""}`));
+  const linhas = it.verbas.map(v => `${v.cod} ${v.nome}: ${v.unidade==="R$" ? brl(v.valor) : v.unidade==="%" ? v.valor + "%" : v.valor + " " + v.unidade}`);
+  it.novas.forEach(n => linhas.push(`VERBA FORA DA LISTA (${n.tipo}): ${n.descricao}${n.valor ? " · " + n.valor : ""}`));
   if (it.ocorrencia.tipo) linhas.push(`Ocorrência: ${it.ocorrencia.tipo}${it.ocorrencia.inicio ? " de " + dataBR(it.ocorrencia.inicio) : ""}${it.ocorrencia.fim ? " a " + dataBR(it.ocorrencia.fim) : ""}`);
   if (it.observacoes) linhas.push(`Obs.: ${it.observacoes}`);
   return linhas;
