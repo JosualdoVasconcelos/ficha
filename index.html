@@ -1,564 +1,477 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FICHA DE INFORMAÇÕES – Josualdo Vasconcelos Advocacia</title>
-<meta name="description" content="Escritório Josualdo Vasconcelos – Advocacia. Preencha a ficha com seus dados e envie pelo WhatsApp.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Josualdo Vasconcelos – Advocacia">
-<meta property="og:title" content="FICHA DE INFORMAÇÕES">
-<meta property="og:description" content="Escritório Josualdo Vasconcelos – Advocacia · OAB/PE 58.977. Toque para preencher.">
-<meta property="og:url" content="https://josualdovasconcelos.github.io/ficha/">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Informações – Reclamação Trabalhista | Josualdo Vasconcelos Advocacia</title>
+<meta name="description" content="Ficha de informações para reclamação trabalhista do escritório Josualdo Vasconcelos Advocacia.">
+<meta property="og:title" content="Ficha de Informações – Josualdo Vasconcelos Advocacia">
+<meta property="og:description" content="Preencha e envie sua ficha e seus documentos pelo WhatsApp ou e-mail.">
 <meta property="og:image" content="https://josualdovasconcelos.github.io/ficha/preview.jpg">
-<meta property="og:image:secure_url" content="https://josualdovasconcelos.github.io/ficha/preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.jpg">
+<meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="robots" content="noindex">
+<link rel="icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-/* Layout: coluna única de leitura (ficha de escritório), seções numeradas na ordem do atendimento, barra fixa de envio no rodapé */
-:root{
-  --bg:#f4f5f8; --paper:#ffffff; --ink:#16203a; --muted:#5a6276; --line:#d9dde7;
-  --accent:#1c2f5e; --accent-ink:#ffffff; --soft:#e6eaf3; --gold:#c39a2e; --warn:#9a5b07; --warn-bg:#fdf3e2; --err:#b3261e;
-  --wa:#1b8a4a;
-  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
-  --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1220; --paper:#161b2c; --ink:#e4e8f2; --muted:#a0a8bd; --line:#2a3148;
-  --accent:#d6b356; --accent-ink:#121625; --soft:#20263b; --gold:#d6b356; --warn:#f0b65a; --warn-bg:#2a2214; --err:#ff8a80; --wa:#45c47a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1220; --paper:#161b2c; --ink:#e4e8f2; --muted:#a0a8bd; --line:#2a3148;
-  --accent:#d6b356; --accent-ink:#121625; --soft:#20263b; --gold:#d6b356; --warn:#f0b65a; --warn-bg:#2a2214; --err:#ff8a80; --wa:#45c47a; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
-.wrap{max-width:760px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{display:grid;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.brand{display:flex;gap:14px;align-items:center}
-.brand img{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--gold)}
-.brand div{display:grid;line-height:1.25}
-.brand strong{font-family:var(--f-display);font-size:19px;letter-spacing:.02em}
-.brand span{font-size:13px;color:var(--muted)}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0;text-wrap:balance}
-.lead{color:var(--muted);margin:0;max-width:62ch}
-.how{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin:4px 0 0;padding:0;list-style:none}
-.how b{color:var(--ink)}
-section.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
-section.card h2{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
-section.card h2 .n{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--accent);min-width:1.6em}
-.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
-.grid{display:grid;gap:14px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid .full{grid-column:1/-1}
-@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
-.field{display:grid;gap:6px;min-width:0}
-label,.lbl{font-size:14px;font-weight:600}
-.req::after{content:" *";color:var(--err)}
-.hint{font-size:13px;color:var(--muted);font-weight:400}
-input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
-  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
-textarea{min-height:150px;resize:vertical;line-height:1.55}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px;border-color:var(--accent)}
-.invalid{border-color:var(--err)!important}
-.err{color:var(--err);font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg);user-select:none}
-.chip input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.note{background:var(--warn-bg);color:var(--ink);border-left:3px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:14px}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
-  padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
-.bar .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.prog{font-size:13px;color:var(--muted);display:grid;gap:5px;flex:1 1 180px;min-width:0}
-.prog .track{height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
-.prog .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
-button{font:inherit;font-weight:600;border-radius:8px;padding:12px 18px;min-height:46px;cursor:pointer;border:1px solid transparent}
-.primary{background:var(--wa);color:#fff}
-.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.review{display:none}
-.review.on{display:block}
-pre.msg{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;max-height:340px;overflow:auto;font-family:var(--f-body)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:8px;padding:12px 18px;min-height:46px;font-weight:600}
-.ok{color:var(--accent);font-size:14px}
-footer.sig{color:var(--muted);font-size:13px;text-align:left;margin-top:24px;display:grid;gap:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.pdfcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
-.pdficon{width:44px;height:54px;border-radius:6px;background:#c62828;color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
-.pdfmeta{display:grid;min-width:0}.pdfmeta strong{overflow-wrap:anywhere}.pdfmeta span{font-size:13px;color:var(--muted)}
-button:disabled{opacity:.55;cursor:wait}
-details.alt{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-details.alt summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:600}
-a.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-</style>
-</head><body>
+  :root{
+    --tinta:#18212B;
+    --azul:#1E3A6B;
+    --azul-claro:#E8EEF7;
+    --papel:#F7F8FA;
+    --linha:#CBD3DE;
+    --alerta:#A4161A;
+    --alerta-fundo:#FCEFEF;
+    --whats:#127C3D;
+    --suave:#5A6675;
+    --raio:6px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--papel);color:var(--tinta);
+    font:400 1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+  .pagina{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 6rem}
+  h1,h2{font-family:"Source Serif 4",Georgia,serif;color:var(--azul);line-height:1.2;margin:0}
+  h1{font-size:clamp(1.75rem,5vw,2.4rem);font-weight:700}
+  h2{font-size:1.4rem;font-weight:600}
+  .escritorio{font-weight:700;color:var(--azul);margin:0 0 .25rem}
+  .escritorio span{display:block;font-weight:400;color:var(--suave);font-size:.95rem}
+  header{border-bottom:3px solid var(--azul);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .logo{display:block;max-height:72px;width:auto;margin-bottom:.75rem}
+  header p.intro{max-width:38rem;margin:.75rem 0 0}
 
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><img src="logo.jpg" alt="Logotipo JV – Josualdo Vasconcelos, Escritório de Advocacia" width="64" height="64"><div><strong>Josualdo Vasconcelos</strong><span>Escritório de Advocacia · OAB/PE 58.977</span></div></div>
-    <h1>Ficha de Informações</h1>
-    <p class="lead">Preencha com calma, do jeito que você lembrar. Estas informações ajudam o advogado a analisar seu caso antes da conversa. Os campos com <span style="color:var(--err)">*</span> são obrigatórios.</p>
-    <ul class="how">
-      <li><b>1.</b> Preencha a ficha</li>
-      <li><b>2.</b> Toque em “Revisar e enviar”</li>
-      <li><b>3.</b> Envie pelo WhatsApp</li>
-    </ul>
+  .carimbo{border:3px solid var(--alerta);background:var(--alerta-fundo);
+    border-radius:var(--raio);padding:1rem 1.25rem;margin:1.5rem 0}
+  .carimbo strong.titulo{display:block;color:var(--alerta);font-size:1.25rem;
+    font-family:"Source Serif 4",Georgia,serif;margin-bottom:.35rem}
+  .carimbo p{margin:.35rem 0}
+  .carimbo .regras{margin:.25rem 0 0;padding-left:1.2rem}
+  .carimbo .regras li{margin:.35rem 0}
+
+  nav.indice{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:1rem 1.25rem;margin-bottom:2rem}
+  nav.indice ol{margin:.25rem 0 0;padding-left:1.4rem;columns:2 14rem}
+  nav.indice a{color:var(--azul)}
+
+  fieldset{border:0;margin:0 0 2.5rem;padding:0}
+  legend{padding:0;margin-bottom:.25rem}
+  .ajuda-secao{color:var(--suave);margin:.25rem 0 1rem;max-width:38rem}
+  .bloco{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:1.25rem}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem}
+  .inteiro{grid-column:1/-1}
+  @media (max-width:560px){.grade{grid-template-columns:1fr}}
+
+  label.rotulo,.rotulo{display:block;font-weight:700;margin-bottom:.3rem}
+  .obrig{color:var(--alerta)}
+  .dica{display:block;font-weight:400;color:var(--suave);font-size:.92rem}
+  input[type=text],input[type=date],input[type=tel],input[type=email],input[type=number],select,textarea{
+    width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--linha);
+    border-radius:var(--raio);padding:.6rem .75rem;min-height:2.9rem}
+  textarea{min-height:7rem;resize:vertical}
+  textarea.historico{min-height:22rem}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
+  input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+  .opcoes{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+  .opcoes label{display:flex;align-items:center;gap:.4rem;font-weight:400;cursor:pointer}
+  input[type=radio],input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:var(--azul)}
+  .erro-campo{border-color:var(--alerta)!important;background:var(--alerta-fundo)!important}
+  .msg-erro{color:var(--alerta);font-size:.92rem;margin-top:.25rem}
+  .contador{font-size:.9rem;color:var(--suave);margin-top:.3rem}
+
+  .docs{display:grid;gap:.75rem}
+  .doc{border:1px solid var(--linha);border-radius:var(--raio);padding:.85rem 1rem;background:#fff}
+  .doc .rotulo{margin-bottom:.15rem}
+  .doc input[type=file]{margin-top:.5rem;font:inherit;max-width:100%}
+  .doc ul{margin:.4rem 0 0;padding-left:1.2rem;font-size:.95rem}
+  .total{margin-top:1rem;font-weight:700}
+
+  .envio{background:var(--azul);color:#fff;border-radius:var(--raio);padding:1.5rem 1.25rem}
+  .envio h2{color:#fff}
+  .envio p{margin:.5rem 0}
+  .botoes{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+  @media (max-width:560px){.botoes{grid-template-columns:1fr}}
+  button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:var(--raio);padding:.95rem 1rem;min-height:3.25rem}
+  .b-whats{background:var(--whats);color:#fff}
+  .b-email{background:#fff;color:var(--azul)}
+  .b-sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);font-weight:400}
+  .b-whats:hover{background:#0E6A33}.b-email:hover{background:var(--azul-claro)}
+  .secundarios{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
+
+  .painel{display:none;background:#fff;color:var(--tinta);border-radius:var(--raio);padding:1rem 1.25rem;margin-top:1rem}
+  .painel.ativo{display:block}
+  .painel ol{padding-left:1.3rem;margin:.5rem 0}
+  .painel,.contato{overflow-wrap:anywhere}
+  .painel a{color:var(--azul);font-weight:700}
+  .contato{font-size:.95rem;opacity:.9;margin-top:1rem}
+  .contato a{color:#fff}
+  footer{margin-top:2rem;color:var(--suave);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header>
+    <img class="logo" src="logo.jpg" alt="Josualdo Vasconcelos Advocacia" onerror="this.remove()">
+    <p class="escritorio">Josualdo Vasconcelos Advocacia<span>Dr. Josualdo Diniz de Vasconcelos · OAB/PE 58.977 · Recife/PE</span></p>
+    <h1>Ficha de informações para reclamação trabalhista</h1>
+    <p class="intro">Preencha com calma, de preferência com seus documentos por perto. Você pode parar e voltar depois: o que for digitado fica guardado neste aparelho (os anexos precisam ser escolhidos de novo).</p>
   </header>
 
-  <form id="f" novalidate>
-    <section class="card" data-sec>
-      <h2><span class="n">01</span>Seus dados</h2>
-      <p class="sub">Como aparecem nos seus documentos.</p>
-      <div class="grid">
-        <div class="field full"><label class="req" for="nome">Nome completo</label><input id="nome" name="Nome" type="text" autocomplete="name" required></div>
-        <div class="field"><label class="req" for="cpf">CPF</label><input id="cpf" name="CPF" type="text" inputmode="numeric" placeholder="000.000.000-00" required data-mask="cpf"></div>
-        <div class="field"><label for="rg">RG e órgão emissor</label><input id="rg" name="RG" type="text" placeholder="0.000.000 SDS/PE"></div>
-        <div class="field"><label class="req" for="nasc">Data de nascimento</label><input id="nasc" name="Nascimento" type="date" required></div>
-        <div class="field"><label for="civil">Estado civil</label>
-          <select id="civil" name="Estado civil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div>
-        <div class="field full"><label for="mae">Nome da mãe</label><input id="mae" name="Nome da mãe" type="text"></div>
-        <div class="field"><label for="pis">PIS/NIS</label><input id="pis" name="PIS" type="text" inputmode="numeric"><span class="hint">Está na carteira de trabalho ou no app Carteira Digital.</span></div>
-        <div class="field"><label for="ctps">Carteira de trabalho (nº e série)</label><input id="ctps" name="CTPS" type="text" placeholder="Ou “digital”"></div>
-        <div class="field full"><label class="req" for="end">Endereço completo</label><input id="end" name="Endereço" type="text" autocomplete="street-address" placeholder="Rua, número, complemento, bairro, cidade/UF" required></div>
-        <div class="field"><label for="cep">CEP</label><input id="cep" name="CEP" type="text" inputmode="numeric" placeholder="00000-000" data-mask="cep"></div>
-        <div class="field"><label class="req" for="fone">WhatsApp / telefone</label><input id="fone" name="Telefone" type="tel" autocomplete="tel" placeholder="(81) 90000-0000" required data-mask="fone"></div>
-        <div class="field full"><label for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email"></div>
-        <div class="field"><label for="sit">Situação hoje</label>
-          <select id="sit" name="Situação atual"><option value="">Selecione</option><option>Desempregado(a)</option><option>Trabalhando em outra empresa</option><option>Ainda trabalho nesta empresa</option><option>Afastado(a) pelo INSS</option><option>Aposentado(a)</option></select></div>
-        <div class="field"><label for="renda">Renda atual da família (aprox.)</label><input id="renda" name="Renda familiar" type="text" inputmode="numeric" placeholder="R$" data-mask="money"><span class="hint">Usada para o pedido de justiça gratuita.</span></div>
-      </div>
-    </section>
+  <section class="carimbo" role="note" aria-labelledby="alerta1">
+    <strong class="titulo" id="alerta1">Leia antes de preencher</strong>
+    <ul class="regras">
+      <li><b>Preencha só o que é verdade e que você pode provar</b> com documento, foto, mensagem ou testemunha. Não invente e não aumente.</li>
+      <li><b>Se a pergunta não tem a ver com o seu trabalho, deixe em branco.</b></li>
+      <li><b>Os pedidos do processo são feitos com base nesta ficha.</b> Conte tudo o que aconteceu, mesmo o que parecer sem importância. O que ficar de fora pode não ser cobrado.</li>
+      <li>Datas e valores certos aumentam o que pode ser cobrado.</li>
+    </ul>
+  </section>
 
-    <section class="card" data-sec>
-      <h2><span class="n">02</span>A empresa</h2>
-      <p class="sub">Se não souber algum dado, deixe em branco.</p>
-      <div class="grid">
-        <div class="field full"><label class="req" for="emp">Nome da empresa</label><input id="emp" name="Empresa" type="text" placeholder="Nome que aparece na carteira ou no contracheque" required></div>
-        <div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" name="CNPJ" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" data-mask="cnpj"></div>
-        <div class="field"><label for="ativa">A empresa ainda funciona?</label>
-          <select id="ativa" name="Empresa ativa"><option value="">Não sei</option><option>Sim</option><option>Não, fechou</option></select></div>
-        <div class="field full"><label for="empend">Endereço da empresa</label><input id="empend" name="Endereço da empresa" type="text"></div>
-        <div class="field full"><label for="dono">Dono, sócio ou responsável que você conhece</label><input id="dono" name="Responsável/sócio" type="text" placeholder="Nome e, se souber, cargo"></div>
-        <div class="field full"><label for="tomador">Você trabalhava dentro de outra empresa ou órgão?</label><input id="tomador" name="Tomador de serviço" type="text" placeholder="Ex.: terceirizado no hospital X, na prefeitura Y"><span class="hint">Comum em terceirização: limpeza, vigilância, portaria, saúde.</span></div>
-      </div>
-    </section>
+  <nav class="indice" aria-label="Partes da ficha">
+    <b>Partes da ficha</b>
+    <ol id="indice"></ol>
+  </nav>
 
-    <section class="card" data-sec>
-      <h2><span class="n">03</span>O contrato de trabalho</h2>
-      <div class="grid">
-        <div class="field"><label class="req" for="adm">Data de entrada</label><input id="adm" name="Admissão" type="date" required></div>
-        <div class="field"><label for="saida">Data de saída</label><input id="saida" name="Saída" type="date"><span class="hint">Deixe em branco se ainda trabalha lá.</span></div>
-        <div id="prazo" class="note full" hidden></div>
-        <div class="field"><label class="req" for="cart">Carteira assinada?</label>
-          <select id="cart" name="Carteira assinada" required><option value="">Selecione</option><option>Sim, todo o período</option><option>Só parte do período</option><option>Não foi assinada</option></select></div>
-        <div class="field"><label class="req" for="funcao">Função / cargo</label><input id="funcao" name="Função" type="text" required></div>
-        <div class="field"><label class="req" for="sal">Último salário</label><input id="sal" name="Último salário" type="text" inputmode="numeric" placeholder="R$" required data-mask="money"></div>
-        <div class="field"><label for="porfora">Recebia algum valor “por fora”?</label><input id="porfora" name="Pagamento por fora" type="text" inputmode="numeric" placeholder="R$ por mês (se houver)" data-mask="money"></div>
-        <div class="field full"><span class="lbl">Jornada</span>
-          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
-            <div class="field"><label for="ent" class="hint">Entrava às</label><input id="ent" name="Entrada" type="text" placeholder="07:00"></div>
-            <div class="field"><label for="sai" class="hint">Saía às</label><input id="sai" name="Saída do expediente" type="text" placeholder="17:00"></div>
-            <div class="field"><label for="dias" class="hint">Dias por semana</label><input id="dias" name="Dias/semana" type="text" inputmode="numeric" placeholder="6"></div>
-            <div class="field"><label for="intv" class="hint">Intervalo de almoço</label><input id="intv" name="Intervalo" type="text" placeholder="30 min"></div>
-          </div></div>
-        <div class="field"><label for="ponto">Batia ponto?</label>
-          <select id="ponto" name="Controle de ponto"><option value="">Selecione</option><option>Sim, ponto eletrônico/digital</option><option>Sim, folha de ponto em papel</option><option>Não batia ponto</option><option>Batia, mas não podia marcar a hora real</option></select></div>
-        <div class="field"><label for="he">Horas extras eram pagas?</label>
-          <select id="he" name="Horas extras pagas"><option value="">Selecione</option><option>Não fazia hora extra</option><option>Sim, todas</option><option>Só parte</option><option>Não eram pagas</option><option>Banco de horas</option></select></div>
-        <div class="field full"><span class="lbl">No trabalho você tinha contato com:</span>
-          <div class="chips" data-group="Condições do trabalho">
-            <label class="chip"><input type="checkbox" value="Trabalho noturno (22h às 5h)"><span>Trabalho à noite</span></label>
-            <label class="chip"><input type="checkbox" value="Produtos químicos / limpeza pesada"><span>Produtos químicos</span></label>
-            <label class="chip"><input type="checkbox" value="Lixo / material biológico / hospital"><span>Lixo ou material de hospital</span></label>
-            <label class="chip"><input type="checkbox" value="Ruído / calor / frio excessivo"><span>Barulho, calor ou frio</span></label>
-            <label class="chip"><input type="checkbox" value="Eletricidade / inflamáveis / vigilância armada / moto"><span>Eletricidade, inflamáveis, vigilância ou moto</span></label>
-            <label class="chip"><input type="checkbox" value="Recebia EPI (equipamento de proteção)"><span>Recebia EPI</span></label>
-          </div></div>
-      </div>
-    </section>
+  <form id="ficha" novalidate></form>
 
-    <section class="card" data-sec>
-      <h2><span class="n">04</span>A saída da empresa</h2>
-      <div class="grid">
-        <div class="field full"><label class="req" for="motivo">Como terminou o contrato?</label>
-          <select id="motivo" name="Forma de saída" required><option value="">Selecione</option><option>Fui demitido(a) sem justa causa</option><option>Fui demitido(a) por justa causa</option><option>Pedi demissão</option><option>Acordo com a empresa</option><option>Contrato com prazo acabou</option><option>Saí porque a empresa não cumpria o contrato</option><option>A empresa fechou / sumiu</option><option>Ainda trabalho lá</option></select></div>
-        <div class="field"><label for="aviso">Aviso prévio</label>
-          <select id="aviso" name="Aviso prévio"><option value="">Selecione</option><option>Trabalhei o aviso</option><option>Foi pago sem trabalhar (indenizado)</option><option>Não teve aviso</option><option>Não sei</option></select></div>
-        <div class="field"><label for="verbas">Recebeu a rescisão (acerto)?</label>
-          <select id="verbas" name="Recebeu rescisão"><option value="">Selecione</option><option>Sim, tudo</option><option>Recebi só uma parte</option><option>Não recebi nada</option><option>Não sei o que recebi</option></select></div>
-        <div class="field"><label for="fgts">O FGTS era depositado?</label>
-          <select id="fgts" name="FGTS depositado"><option value="">Selecione</option><option>Sim, todos os meses</option><option>Faltam meses</option><option>Nunca depositaram</option><option>Não sei</option></select><span class="hint">Confira no app FGTS da Caixa.</span></div>
-        <div class="field"><label for="seguro">Recebeu as guias do seguro-desemprego?</label>
-          <select id="seguro" name="Seguro-desemprego"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Não se aplica</option></select></div>
-        <div class="field full"><span class="lbl">Aconteceu alguma destas situações?</span>
-          <div class="chips" data-group="Situações especiais">
-            <label class="chip"><input type="checkbox" value="Acidente de trabalho"><span>Acidente de trabalho</span></label>
-            <label class="chip"><input type="checkbox" value="Doença ligada ao trabalho"><span>Doença por causa do trabalho</span></label>
-            <label class="chip"><input type="checkbox" value="Afastamento pelo INSS"><span>Afastamento pelo INSS</span></label>
-            <label class="chip"><input type="checkbox" value="Gravidez durante o contrato ou aviso"><span>Gravidez</span></label>
-            <label class="chip"><input type="checkbox" value="Membro da CIPA ou dirigente sindical"><span>CIPA ou sindicato</span></label>
-            <label class="chip"><input type="checkbox" value="Humilhação / assédio / constrangimento"><span>Humilhação ou assédio</span></label>
-            <label class="chip"><input type="checkbox" value="Salário atrasado"><span>Salário atrasado</span></label>
-          </div></div>
-      </div>
-    </section>
+  <section class="envio" id="enviar" aria-labelledby="t-envio">
+    <h2 id="t-envio">Enviar ficha e documentos</h2>
+    <p>Ao tocar num dos botões, a ficha vira um arquivo PDF e segue junto com os documentos anexados. No celular, escolha o <b>WhatsApp</b> ou o <b>e-mail</b> na lista que aparecer.</p>
+    <div class="botoes">
+      <button type="button" class="b-whats" id="btWhats">Enviar pelo WhatsApp</button>
+      <button type="button" class="b-email" id="btEmail">Enviar por e-mail</button>
+    </div>
+    <div class="secundarios">
+      <button type="button" class="b-sec" id="btPdf">Só baixar a ficha em PDF</button>
+      <button type="button" class="b-sec" id="btLimpar">Apagar tudo e começar de novo</button>
+    </div>
+    <div class="painel" id="painel" role="status" aria-live="polite"></div>
+    <p class="contato">WhatsApp do escritório: <a href="https://wa.me/5581986152457">(81) 98615-2457</a><br>
+      E-mail: <a href="mailto:advogado.josualdovasconcelos@gmail.com">advogado.josualdovasconcelos@gmail.com</a></p>
+  </section>
 
-    <section class="card" data-sec>
-      <h2><span class="n">05</span>Sua história</h2>
-      <p class="sub">Conte com suas palavras. Não precisa ter linguagem jurídica.</p>
-      <div class="grid">
-        <div class="field full"><label class="req" for="hist">Como era o seu trabalho do começo ao fim?</label>
-          <textarea id="hist" name="Histórico do trabalho" required placeholder="Como foi contratado, o que fazia no dia a dia, quem mandava em você, se mudou de função, como era o horário de verdade, como foi a saída…"></textarea></div>
-        <div class="field full"><span class="lbl">O que você acha que ficou faltando?</span>
-          <div class="chips" data-group="Pontos a reclamar">
-            <label class="chip"><input type="checkbox" value="Verbas da rescisão"><span>Rescisão / acerto</span></label>
-            <label class="chip"><input type="checkbox" value="Horas extras"><span>Horas extras</span></label>
-            <label class="chip"><input type="checkbox" value="Intervalo de almoço"><span>Intervalo de almoço</span></label>
-            <label class="chip"><input type="checkbox" value="FGTS e multa de 40%"><span>FGTS e multa</span></label>
-            <label class="chip"><input type="checkbox" value="Assinatura da carteira"><span>Carteira assinada</span></label>
-            <label class="chip"><input type="checkbox" value="Férias"><span>Férias</span></label>
-            <label class="chip"><input type="checkbox" value="13º salário"><span>13º salário</span></label>
-            <label class="chip"><input type="checkbox" value="Adicional de insalubridade / periculosidade"><span>Insalubridade / periculosidade</span></label>
-            <label class="chip"><input type="checkbox" value="Adicional noturno"><span>Adicional noturno</span></label>
-            <label class="chip"><input type="checkbox" value="Diferença salarial / desvio de função"><span>Diferença de salário ou função</span></label>
-            <label class="chip"><input type="checkbox" value="Danos morais"><span>Danos morais</span></label>
-          </div></div>
-        <div class="field full"><label for="recl">O que você quer reclamar?</label>
-          <textarea id="recl" name="O que quer reclamar" placeholder="Explique o que você acha que a empresa ficou devendo ou fez de errado."></textarea></div>
-        <div class="field full"><label for="test">Testemunhas</label>
-          <textarea id="test" name="Testemunhas" style="min-height:90px" placeholder="Nome e telefone de colegas que viram o que aconteceu (de preferência quem já saiu da empresa)."></textarea></div>
-      </div>
-    </section>
-
-    <section class="card" data-sec>
-      <h2><span class="n">06</span>Documentos que você tem</h2>
-      <p class="sub">Marque o que tiver guardado. O advogado vai pedir as cópias depois.</p>
-      <div class="chips" data-group="Documentos disponíveis">
-        <label class="chip"><input type="checkbox" value="Carteira de trabalho"><span>Carteira de trabalho</span></label>
-        <label class="chip"><input type="checkbox" value="Contracheques"><span>Contracheques</span></label>
-        <label class="chip"><input type="checkbox" value="Termo de rescisão (TRCT)"><span>Termo de rescisão</span></label>
-        <label class="chip"><input type="checkbox" value="Extrato do FGTS"><span>Extrato do FGTS</span></label>
-        <label class="chip"><input type="checkbox" value="Cartões / folhas de ponto"><span>Cartões de ponto</span></label>
-        <label class="chip"><input type="checkbox" value="Contrato de trabalho"><span>Contrato</span></label>
-        <label class="chip"><input type="checkbox" value="Mensagens de WhatsApp / e-mails"><span>Mensagens de WhatsApp</span></label>
-        <label class="chip"><input type="checkbox" value="Fotos / vídeos / áudios"><span>Fotos, vídeos ou áudios</span></label>
-        <label class="chip"><input type="checkbox" value="Atestados / laudos / CAT"><span>Atestados ou laudos</span></label>
-        <label class="chip"><input type="checkbox" value="Comprovante de residência"><span>Comprovante de residência</span></label>
-      </div>
-    </section>
-
-    <section class="card" data-sec>
-      <h2><span class="n">07</span>Confirmação</h2>
-      <div style="display:grid;gap:12px">
-        <label class="consent"><input id="verdade" type="checkbox" required><span>Declaro que as informações acima são verdadeiras, dentro do que eu lembro.</span></label>
-        <label class="consent"><input id="lgpd" type="checkbox" required><span>Autorizo o escritório do Dr. Josualdo Vasconcelos a usar estes dados só para analisar e conduzir o meu caso (LGPD, Lei 13.709/2018).</span></label>
-        <p id="formerr" class="err" hidden></p>
-      </div>
-    </section>
-
-    <section class="card review" id="review">
-      <h2><span class="n">✓</span>Envie sua ficha</h2>
-      <p class="sub">Sua ficha foi gerada em PDF, com todos os dados que você informou. Toque no botão verde, escolha o <b>WhatsApp</b> e depois a conversa do escritório <b>Josualdo Vasconcelos – (81) 98615-2457</b>.</p>
-      <div class="pdfcard">
-        <div class="pdficon" aria-hidden="true">PDF</div>
-        <div class="pdfmeta"><strong id="pdfname">Ficha_de_Informacoes.pdf</strong><span id="pdfinfo">Gerando…</span></div>
-      </div>
-      <div class="actions">
-        <button type="button" class="primary" id="sendpdf" disabled>Enviar ficha (PDF) pelo WhatsApp</button>
-        <button type="button" class="ghost" id="dlpdf" disabled>Baixar o PDF</button>
-        <button type="button" class="ghost" id="edit">Corrigir respostas</button>
-      </div>
-      <p class="ok" id="st" hidden></p>
-      <details class="alt">
-        <summary>Não conseguiu enviar o PDF?</summary>
-        <p class="hint">Baixe o PDF acima e anexe na conversa do escritório pelo clipe 📎 do WhatsApp. Se preferir, envie as respostas como texto:</p>
-        <pre class="msg" id="msg"></pre>
-        <div class="actions">
-          <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Enviar como texto</a>
-          <button type="button" class="ghost" id="copy">Copiar texto</button>
-        </div>
-        <p class="ok" id="copied" hidden>Texto copiado. Cole na conversa do WhatsApp com o escritório.</p>
-      </details>
-      <p class="hint" style="margin-top:10px">WhatsApp do escritório: <b id="num">(81) 98615-2457</b></p>
-    </section>
-  </form>
-
-  <footer class="sig">
-    <strong>JOSUALDO VASCONCELOS</strong>
-    <span>Advogado · OAB/PE 58.977</span>
-    <span>(81) 98615-2457</span>
-  </footer>
-</div>
-
-<div class="bar">
-  <div class="in">
-    <div class="prog"><span id="progtxt">0 de 7 partes preenchidas</span><div class="track"><div class="fill" id="fill"></div></div></div>
-    <button type="button" class="primary" id="go">Revisar e enviar</button>
-  </div>
-</div>
+  <footer>As informações desta ficha são sigilosas e usadas somente para o seu atendimento jurídico.</footer>
+</main>
 
 <script>
-(function(){
-  var WA = "5581986152457";
-  var f = document.getElementById("f");
-  var KEY = "ficha-trabalhista-rascunho";
+const DESTINO_EMAIL = "advogado.josualdovasconcelos@gmail.com";
+const DESTINO_WHATS = "5581986152457";
+const SN = ["Sim","Não","Não sei"];
 
-  // máscaras
-  function dig(v){return v.replace(/\D/g,"");}
-  var masks = {
-    cpf:function(v){v=dig(v).slice(0,11);return v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");},
-    cnpj:function(v){v=dig(v).slice(0,14);return v.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2");},
-    cep:function(v){v=dig(v).slice(0,8);return v.replace(/(\d{5})(\d)/,"$1-$2");},
-    fone:function(v){v=dig(v).slice(0,11);if(v.length<=10)return v.replace(/(\d{2})(\d)/,"($1) $2").replace(/(\d{4})(\d)/,"$1-$2");return v.replace(/(\d{2})(\d)/,"($1) $2").replace(/(\d{5})(\d)/,"$1-$2");},
-    money:function(v){v=dig(v).slice(0,10);if(!v)return "";var n=(parseInt(v,10)/100).toFixed(2).split(".");return "R$ "+n[0].replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+n[1];}
+const SECOES = [
+ {id:"pessoal", titulo:"Seus dados", ajuda:"Dados de quem vai entrar com a ação.", campos:[
+  {n:"nome",l:"Nome completo",obr:1,full:1},
+  {n:"cpf",l:"CPF",obr:1,t:"text",ph:"000.000.000-00"},
+  {n:"rg",l:"RG e órgão emissor"},
+  {n:"nasc",l:"Data de nascimento",t:"date"},
+  {n:"civil",l:"Estado civil",t:"select",o:["Solteiro(a)","Casado(a)","União estável","Divorciado(a)","Viúvo(a)"]},
+  {n:"mae",l:"Nome da mãe",full:1},
+  {n:"pis",l:"PIS / NIS"},
+  {n:"ctps",l:"Carteira de trabalho (número e série)",d:"Se for digital, escreva \"digital\"."},
+  {n:"endereco",l:"Endereço completo (rua, número, bairro, cidade)",full:1},
+  {n:"cep",l:"CEP"},
+  {n:"zap",l:"Telefone / WhatsApp",obr:1,t:"tel"},
+  {n:"email",l:"E-mail",t:"email"},
+  {n:"profissao",l:"Profissão"}
+ ]},
+ {id:"empresa", titulo:"Empresa onde trabalhou", ajuda:"Se trabalhou para mais de uma empresa no mesmo serviço, ou se a empresa prestava serviço para outra, informe todas.", campos:[
+  {n:"emp_nome",l:"Nome da empresa ou do patrão",obr:1,full:1},
+  {n:"emp_cnpj",l:"CNPJ ou CPF do patrão",d:"Aparece no contracheque ou na carteira."},
+  {n:"emp_ramo",l:"O que a empresa faz (ramo)"},
+  {n:"emp_end",l:"Endereço da empresa",full:1},
+  {n:"emp_local",l:"Endereço onde você trabalhava, se for outro",full:1},
+  {n:"emp_tomador",l:"Você trabalhava dentro de outra empresa (terceirizado)? Qual?",t:"textarea",full:1},
+  {n:"emp_grupo",l:"Outras empresas do mesmo dono ou grupo",t:"textarea",full:1},
+  {n:"emp_socios",l:"Nome dos donos ou sócios, se souber",full:1}
+ ]},
+ {id:"contrato", titulo:"Seu contrato", campos:[
+  {n:"admissao",l:"Data em que começou a trabalhar",obr:1,t:"date"},
+  {n:"saida",l:"Data do último dia de trabalho",t:"date",d:"Deixe em branco se ainda trabalha lá."},
+  {n:"assinada",l:"A carteira foi assinada?",t:"radio",o:["Sim, desde o início","Sim, mas depois do início","Não foi assinada"],full:1},
+  {n:"data_registro",l:"Se assinou depois, qual data aparece na carteira?",t:"date"},
+  {n:"funcao_reg",l:"Função que aparece na carteira",obr:1},
+  {n:"funcao_real",l:"Função que você fazia de verdade",d:"Descreva as tarefas, se eram diferentes.",t:"textarea",full:1},
+  {n:"sal_reg",l:"Último salário registrado (R$)",obr:1},
+  {n:"sal_evol",l:"Evolução do salário",d:"Valor de cada aumento e o mês em que começou.",t:"textarea",full:1},
+  {n:"sal_real",l:"Recebia algum valor \"por fora\"? Quanto por mês e desde quando?",d:"Comissões, gorjetas, gratificações, prêmios.",full:1},
+  {n:"forma_pag",l:"Como recebia o salário",t:"select",o:["Depósito em conta","Pix","Dinheiro","Cheque","Misto"]},
+  {n:"sindicato",l:"Sindicato da sua categoria, se souber"},
+  {n:"desvio_sal",l:"Se fazia outra função, quanto ganhava quem era registrado nela?",full:1},
+  {n:"equip",l:"Algum colega fazia o mesmo serviço e ganhava mais?",d:"Nome, função, salário, há quanto tempo estava na função e se trabalhavam no mesmo local.",t:"textarea",full:1}
+ ]},
+ {id:"jornada", titulo:"Horário de trabalho", ajuda:"Informe o horário real, mesmo que o ponto mostrasse outro.", campos:[
+  {n:"jornada_per",l:"Horário de entrada e saída",d:"Se o horário mudou, informe cada período com as datas.",t:"textarea",full:1},
+  {n:"intervalo",l:"Quanto tempo de intervalo para almoço tinha de verdade?"},
+  {n:"dias",l:"Dias da semana trabalhados"},
+  {n:"dias_extra",l:"Em quantos dias por semana ficava além do horário?"},
+  {n:"domingos",l:"Trabalhava domingos ou feriados? Quantos por mês?"},
+  {n:"noturno",l:"Trabalhava depois das 22h?",t:"radio",o:SN},
+  {n:"noturno_hor",l:"Se sim, até que horas e quantos dias por semana?"},
+  {n:"banco",l:"Tinha banco de horas ou compensação?",t:"radio",o:SN},
+  {n:"ponto",l:"Batia ponto?",t:"radio",o:["Sim, o horário certo","Sim, mas não marcava tudo","Não batia ponto"]},
+  {n:"copia_ponto",l:"Você tem cópia dos cartões de ponto?",t:"radio",o:["Sim, de todo o período","Só de alguns meses","Não tenho"]},
+  {n:"he_pagas",l:"As horas extras eram pagas?",t:"radio",o:["Todas","Só uma parte","Nenhuma","Não fazia hora extra"],full:1},
+  {n:"jornada_obs",l:"Algo mais sobre horários (plantões, viagens, sobreaviso, celular fora do horário)",t:"textarea",full:1}
+ ]},
+ {id:"saida", titulo:"Como o contrato terminou", campos:[
+  {n:"modo_saida",l:"Como saiu da empresa",obr:1,t:"select",full:1,o:["Fui demitido(a) sem justa causa","Fui demitido(a) por justa causa","Pedi demissão","Acordo com a empresa","Saí por falta grave da empresa (rescisão indireta)","Ainda trabalho na empresa","Outro"]},
+  {n:"motivo",l:"Conte o que aconteceu na saída e o motivo",t:"textarea",full:1},
+  {n:"aviso",l:"Aviso prévio",t:"select",o:["Trabalhado","Indenizado (pago sem trabalhar)","Não teve aviso","Não sei"]},
+  {n:"aviso_datas",l:"Datas de início e fim do aviso prévio"},
+  {n:"verbas",l:"Recebeu as verbas da rescisão?",t:"radio",o:["Sim, tudo","Só uma parte","Não recebi nada","Não sei"]},
+  {n:"valor_rec",l:"Quanto recebeu na rescisão e em que data?",full:1},
+  {n:"fgts",l:"O FGTS era depositado todo mês?",t:"radio",o:SN},
+  {n:"extrato_fgts",l:"Você tem o extrato do FGTS?",t:"radio",o:["Sim","Não"]},
+  {n:"fgts_falta",l:"Quais meses do FGTS não foram depositados?",full:1},
+  {n:"multa40",l:"Recebeu a multa de 40% do FGTS?",t:"radio",o:SN},
+  {n:"seguro",l:"Recebeu as guias do seguro-desemprego?",t:"radio",o:SN}
+ ]},
+ {id:"direitos", titulo:"Situações durante o trabalho", ajuda:"Marque tudo o que aconteceu com você, mesmo que só uma vez.", campos:[
+  {n:"situacoes",l:"Aconteceu com você",t:"check",full:1,o:[
+   "Férias não tiradas ou não pagas","13º salário atrasado ou não pago","Salário atrasado",
+   "Descontos que eu não autorizei","Não recebia vale-transporte","Comprava o próprio uniforme ou material",
+   "Trabalhava com barulho, calor, produtos químicos, sangue ou lixo","Trabalhava com eletricidade, inflamáveis, moto ou segurança armada",
+   "Sofri acidente de trabalho","Fiquei doente por causa do trabalho","Fui humilhado(a), xingado(a) ou perseguido(a)",
+   "Sofri assédio sexual","Estava grávida quando saí","Estava afastado(a) pelo INSS ou voltei há menos de 1 ano",
+   "Era membro da CIPA ou dirigente sindical","Tinha comissões ou metas","Usava veículo ou celular próprio no serviço"]},
+  {n:"situacoes_det",l:"Explique cada item marcado (quando, como, quem estava presente)",t:"textarea",full:1}
+ ]},
+ {id:"valores", titulo:"Valores e datas", ajuda:"Responda só o que aconteceu com você. O que não tiver a ver com o seu caso, deixe em branco.", campos:[
+  {n:"contracheques",l:"Você tem os contracheques?",t:"radio",o:["Todos","Só de alguns meses","Nenhum"],full:1},
+  {n:"ferias_det",l:"Quais férias não foram tiradas ou pagas (anos)?"},
+  {n:"decimo_det",l:"De quais anos o 13º não foi pago?"},
+  {n:"comissoes",l:"Comissões ou prêmios: média por mês e quem guarda os relatórios",full:1},
+  {n:"insalub",l:"Barulho, calor, químicos, eletricidade ou outro risco",d:"Qual era o risco, se recebia adicional e se a empresa dava equipamento de proteção (EPI).",t:"textarea",full:1},
+  {n:"despesas",l:"Gastos do seu bolso por mês",d:"Transporte, uniforme, material, veículo ou celular próprio.",full:1},
+  {n:"descontos",l:"Descontos indevidos: valor e mês",full:1},
+  {n:"acidente",l:"Acidente ou doença do trabalho",d:"Data, se teve CAT, período afastado, benefício do INSS, sequelas e gastos com tratamento.",t:"textarea",full:1},
+  {n:"estab_datas",l:"Gravidez, CIPA ou sindicato",d:"Gestante: data provável do parto. CIPA ou sindicato: datas do mandato.",full:1}
+ ]},
+ {id:"testemunhas", titulo:"Testemunhas", ajuda:"Colegas ou ex-colegas que viram o que aconteceu. Não podem ser parentes ou amigos íntimos.", campos:[
+  {n:"test1",l:"Testemunha 1: nome, telefone e função",full:1},
+  {n:"test1_proc",l:"Essa pessoa tem processo contra a empresa?",t:"radio",o:SN,full:1},
+  {n:"test2",l:"Testemunha 2: nome, telefone e função",full:1},
+  {n:"test2_proc",l:"Essa pessoa tem processo contra a empresa?",t:"radio",o:SN,full:1},
+  {n:"test3",l:"Testemunha 3: nome, telefone e função",full:1}
+ ]},
+ {id:"historico", titulo:"Sua história completa", alerta:true, campos:[
+  {n:"historia",l:"Conte tudo desde o primeiro dia até hoje",obr:1,t:"textarea",cls:"historico",min:300,full:1,
+   d:"Como foi contratado(a), o que fazia, mudanças de função ou salário, problemas com chefes, pagamentos errados, como saiu e o que aconteceu depois. Não tem limite de tamanho."}
+ ]}
+];
+
+const DOCS = [
+ {n:"doc_id",l:"Documento com foto e CPF",d:"RG, CNH ou carteira de trabalho (frente e verso)."},
+ {n:"doc_end",l:"Comprovante de residência atual"},
+ {n:"doc_ctps",l:"Carteira de trabalho",d:"Páginas da foto, qualificação, contrato e anotações. Se for digital, print das telas do app."},
+ {n:"doc_contra",l:"Contracheques (holerites)"},
+ {n:"doc_trct",l:"Termo de rescisão (TRCT) e comprovantes de pagamento"},
+ {n:"doc_fgts",l:"Extrato do FGTS",d:"Pelo aplicativo FGTS, opção \"Extrato\"."},
+ {n:"doc_ponto",l:"Cartões ou espelhos de ponto, escalas"},
+ {n:"doc_conversas",l:"Prints de conversas, áudios, fotos e vídeos",d:"WhatsApp com chefe ou colegas, mensagens de cobrança, fotos do local."},
+ {n:"doc_saude",l:"Atestados, CAT, laudos e documentos do INSS"},
+ {n:"doc_outros",l:"Outros documentos",d:"Contrato, aviso prévio, advertências, crachá, extratos bancários."}
+];
+
+const form = document.getElementById("ficha");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function campoHTML(c){
+  const id="f_"+c.n, req=c.obr?' <span class="obrig" aria-hidden="true">*</span>':"";
+  const dica=c.d?`<span class="dica" id="${id}_d">${esc(c.d)}</span>`:"";
+  const desc=c.d?` aria-describedby="${id}_d"`:"";
+  const wrap=`<div class="${c.full?"inteiro":""}" data-campo="${c.n}">`;
+  if(c.t==="radio"||c.t==="check"){
+    const tipo=c.t==="radio"?"radio":"checkbox";
+    const ops=c.o.map((o,i)=>`<label><input type="${tipo}" name="${c.n}" value="${esc(o)}">${esc(o)}</label>`).join("");
+    return `${wrap}<fieldset><legend class="rotulo">${esc(c.l)}${req}${dica}</legend><div class="opcoes">${ops}</div></fieldset></div>`;
+  }
+  let ctrl;
+  if(c.t==="select") ctrl=`<select id="${id}" name="${c.n}"${desc}><option value="">Escolha…</option>${c.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  else if(c.t==="textarea") ctrl=`<textarea id="${id}" name="${c.n}" class="${c.cls||""}"${desc}></textarea>${c.min?`<div class="contador" id="${id}_c"></div>`:""}`;
+  else ctrl=`<input id="${id}" name="${c.n}" type="${c.t||"text"}"${c.ph?` placeholder="${c.ph}"`:""}${desc}>`;
+  return `${wrap}<label class="rotulo" for="${id}">${esc(c.l)}${req}${dica}</label>${ctrl}</div>`;
+}
+
+let html="", ind="";
+SECOES.forEach((s,i)=>{
+  ind+=`<li><a href="#s_${s.id}">${esc(s.titulo)}</a></li>`;
+  html+=`<fieldset id="s_${s.id}"><legend><h2>${i+1}. ${esc(s.titulo)}</h2></legend>`;
+  if(s.alerta) html+=`<div class="carimbo" role="note"><strong class="titulo">É daqui que saem os pedidos da ação</strong><p>Escreva tudo, mesmo o que parecer pequeno ou sem importância. Datas, valores, nomes de chefes e colegas ajudam muito. O que não estiver escrito pode ficar fora do processo.</p></div>`;
+  if(s.ajuda) html+=`<p class="ajuda-secao">${esc(s.ajuda)}</p>`;
+  html+=`<div class="bloco grade">${s.campos.map(campoHTML).join("")}</div></fieldset>`;
+});
+const nDocs=SECOES.length+1;
+ind+=`<li><a href="#s_docs">Documentos</a></li><li><a href="#s_decl">Declaração</a></li>`;
+html+=`<fieldset id="s_docs"><legend><h2>${nDocs}. Documentos</h2></legend>
+ <p class="ajuda-secao">Anexe fotos legíveis ou PDFs. Pode escolher vários arquivos em cada item. Se não tiver algum, deixe em branco e avise na história.</p>
+ <div class="docs">${DOCS.map(d=>`<div class="doc"><label class="rotulo" for="f_${d.n}">${esc(d.l)}${d.d?`<span class="dica">${esc(d.d)}</span>`:""}</label>
+ <input type="file" id="f_${d.n}" data-doc="${d.n}" multiple accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx,.txt"><ul id="l_${d.n}"></ul></div>`).join("")}</div>
+ <p class="total" id="total">Nenhum arquivo anexado.</p></fieldset>
+<fieldset id="s_decl"><legend><h2>${nDocs+1}. Declaração</h2></legend><div class="bloco" data-campo="declaro">
+ <label style="display:flex;gap:.6rem;align-items:flex-start;cursor:pointer"><input type="checkbox" name="declaro" value="sim" style="margin-top:.2rem">
+ <span>Declaro que as informações desta ficha são verdadeiras e que contei toda a minha história de trabalho, sem omitir nada. <span class="obrig">*</span></span></label></div></fieldset>`;
+form.innerHTML=html;
+document.getElementById("indice").innerHTML=ind;
+
+/* ---------- rascunho no aparelho ---------- */
+const CHAVE="ficha_trabalhista_jv";
+function salvar(){
+  try{
+    const d={};
+    form.querySelectorAll("input:not([type=file]),select,textarea").forEach(el=>{
+      if(el.type==="radio"||el.type==="checkbox"){ if(el.checked)(d[el.name]=d[el.name]||[]).push(el.value); }
+      else d[el.name]=el.value;
+    });
+    localStorage.setItem(CHAVE,JSON.stringify(d));
+  }catch(e){}
+}
+function carregar(){
+  try{
+    const d=JSON.parse(localStorage.getItem(CHAVE)||"null"); if(!d) return;
+    form.querySelectorAll("input:not([type=file]),select,textarea").forEach(el=>{
+      const v=d[el.name]; if(v==null) return;
+      if(el.type==="radio"||el.type==="checkbox") el.checked=v.includes(el.value); else el.value=v;
+    });
+  }catch(e){}
+}
+carregar();
+form.addEventListener("input",()=>{salvar();contadores();});
+form.addEventListener("change",salvar);
+
+function contadores(){
+  SECOES.flatMap(s=>s.campos).filter(c=>c.min).forEach(c=>{
+    const t=document.getElementById("f_"+c.n), n=t.value.trim().length, out=document.getElementById("f_"+c.n+"_c");
+    out.textContent = n<c.min ? `${n} caracteres. Escreva pelo menos ${c.min}; quanto mais detalhes, melhor.` : `${n} caracteres. Continue contando se lembrar de mais alguma coisa.`;
+  });
+}
+contadores();
+
+/* ---------- anexos ---------- */
+const kb=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function anexos(){
+  const lista=[];
+  DOCS.forEach((d,i)=>{
+    const inp=document.getElementById("f_"+d.n);
+    [...inp.files].forEach((f,j)=>{
+      const nome=`${String(i+1).padStart(2,"0")}_${d.l.split(" ")[0]}_${j+1}_${f.name}`.replace(/[\\/:*?"<>|]/g,"");
+      lista.push({grupo:d.l,file:new File([f],nome,{type:f.type})});
+    });
+  });
+  return lista;
+}
+form.addEventListener("change",e=>{
+  if(!e.target.dataset.doc) return;
+  const ul=document.getElementById("l_"+e.target.dataset.doc);
+  ul.innerHTML=[...e.target.files].map(f=>`<li>${esc(f.name)} (${kb(f.size)})</li>`).join("");
+  const a=anexos(), tot=a.reduce((s,x)=>s+x.file.size,0);
+  document.getElementById("total").textContent = a.length ? `${a.length} arquivo(s) anexado(s), total ${kb(tot)}.` + (tot>24e6?" Acima de 25 MB o e-mail pode recusar; prefira o WhatsApp.":"") : "Nenhum arquivo anexado.";
+});
+
+/* ---------- coleta e validação ---------- */
+function valor(c){
+  if(c.t==="radio"||c.t==="check") return [...form.querySelectorAll(`[name="${c.n}"]:checked`)].map(x=>x.value).join("; ");
+  const el=form.elements[c.n]; let v=(el.value||"").trim();
+  if(c.t==="date"&&v){const [a,m,d]=v.split("-");v=`${d}/${m}/${a}`;}
+  return v;
+}
+function validar(){
+  form.querySelectorAll(".erro-campo").forEach(x=>x.classList.remove("erro-campo"));
+  form.querySelectorAll(".msg-erro").forEach(x=>x.remove());
+  const faltas=[];
+  SECOES.forEach(s=>s.campos.forEach(c=>{
+    const v=valor(c);
+    if((c.obr&&!v)||(c.min&&v.length<c.min)) faltas.push({c,msg:c.min&&v?`Conte com mais detalhes (mínimo de ${c.min} caracteres).`:"Preencha este campo."});
+  }));
+  if(!form.querySelector('[name="declaro"]:checked')) faltas.push({c:{n:"declaro"},msg:"Marque a declaração para enviar."});
+  faltas.forEach(({c,msg})=>{
+    const w=form.querySelector(`[data-campo="${c.n}"]`), el=w.querySelector("input,select,textarea");
+    if(el&&el.type!=="checkbox") el.classList.add("erro-campo");
+    w.insertAdjacentHTML("beforeend",`<div class="msg-erro">${msg}</div>`);
+  });
+  if(faltas.length){
+    const w=form.querySelector(`[data-campo="${faltas[0].c.n}"]`);
+    w.scrollIntoView({block:"center"}); (w.querySelector("input,select,textarea")||w).focus({preventScroll:true});
+    mostrar(`<b>Faltam ${faltas.length} item(ns) obrigatório(s).</b> Eles estão marcados em vermelho na ficha.`);
+    return false;
+  }
+  return true;
+}
+function dados(){
+  return SECOES.map((s,i)=>({titulo:`${i+1}. ${s.titulo}`,itens:s.campos.map(c=>({l:c.l,v:valor(c)}))}));
+}
+const nomeCliente=()=>valor({n:"nome"})||"Cliente";
+const empresa=()=>valor({n:"emp_nome"});
+
+/* ---------- PDF ---------- */
+function gerarPDF(){
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"});
+  const M=18, W=210-2*M, H=297; let y=20;
+  const linha=(txt,{tam=10.5,neg=false,cor=[24,33,43],esp=1.5}={})=>{
+    doc.setFont("helvetica",neg?"bold":"normal"); doc.setFontSize(tam); doc.setTextColor(...cor);
+    doc.splitTextToSize(txt,W).forEach(l=>{ if(y>H-18){doc.addPage();y=20;} doc.text(l,M,y); y+=tam*0.42+esp; });
   };
-  f.querySelectorAll("[data-mask]").forEach(function(el){
-    el.addEventListener("input",function(){el.value=masks[el.dataset.mask](el.value);});
+  linha("JOSUALDO VASCONCELOS ADVOCACIA",{tam:9,neg:true,cor:[30,58,107]});
+  linha("Ficha de informações para reclamação trabalhista",{tam:15,neg:true,cor:[30,58,107],esp:2});
+  linha(`Cliente: ${nomeCliente()}    Empresa: ${empresa()}    Preenchida em ${new Date().toLocaleString("pt-BR")}`,{tam:9,cor:[90,102,117],esp:4});
+  dados().forEach(s=>{
+    y+=3; linha(s.titulo,{tam:12,neg:true,cor:[30,58,107],esp:2});
+    s.itens.forEach(it=>{ linha(it.l,{tam:9.5,neg:true,esp:.6}); linha(it.v||"(não informado)",{cor:it.v?[24,33,43]:[150,150,150],esp:2.2}); });
   });
+  y+=3; linha("Documentos enviados",{tam:12,neg:true,cor:[30,58,107],esp:2});
+  const a=anexos(); if(!a.length) linha("Nenhum anexo.");
+  a.forEach(x=>linha(`- ${x.file.name} (${kb(x.file.size)})`,{tam:9.5,esp:1}));
+  y+=4; linha("O(A) cliente declarou que as informações são verdadeiras e completas.",{tam:9.5,neg:true});
+  const nome=`Ficha_Trabalhista_${nomeCliente().replace(/\s+/g,"_").replace(/[^\wÀ-ú_]/g,"")}.pdf`;
+  return new File([doc.output("blob")],nome,{type:"application/pdf"});
+}
+function baixar(file){
+  const url=URL.createObjectURL(file), a=document.createElement("a");
+  a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 
-  function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;
-    for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=c[i]*((t+1)-i);var d=((10*s)%11)%10;if(c[t]!=d)return false;}return true;}
-  function br(d){if(!d)return "";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
-
-  // prazo prescricional (aviso ao cliente)
-  var saidaEl=document.getElementById("saida"), prazo=document.getElementById("prazo");
-  function checkPrazo(){
-    if(!saidaEl.value){prazo.hidden=true;return;}
-    var s=new Date(saidaEl.value+"T12:00:00"), lim=new Date(s); lim.setFullYear(lim.getFullYear()+2);
-    var dias=Math.round((lim-new Date())/864e5);
-    if(dias<0){prazo.textContent="Atenção: já se passaram mais de 2 anos da saída. O prazo para entrar com a ação pode ter acabado. Envie mesmo assim: o advogado vai verificar.";prazo.hidden=false;}
-    else if(dias<=180){prazo.textContent="Atenção: o prazo de 2 anos para entrar com a ação termina em "+lim.toLocaleDateString("pt-BR")+". Envie a ficha o quanto antes.";prazo.hidden=false;}
-    else prazo.hidden=true;
+/* ---------- envio ---------- */
+const painel=document.getElementById("painel");
+function mostrar(h){painel.innerHTML=h;painel.classList.add("ativo");painel.scrollIntoView({block:"nearest"});}
+function textoCurto(){
+  return `Olá, Dr. Josualdo. Sou ${nomeCliente()} e envio minha ficha de informações para a reclamação trabalhista contra ${empresa()||"a empresa"}, com os documentos.\nTelefone: ${valor({n:"zap"})}`;
+}
+async function enviar(canal){
+  if(!validar()) return;
+  if(!window.jspdf){mostrar("Não foi possível gerar o PDF. Verifique a internet e tente de novo.");return;}
+  const pdf=gerarPDF(), arquivos=[pdf,...anexos().map(x=>x.file)];
+  const assunto=`Ficha trabalhista – ${nomeCliente()}${empresa()?" x "+empresa():""}`;
+  if(navigator.canShare && navigator.canShare({files:arquivos})){
+    try{
+      await navigator.share({files:arquivos,title:assunto,text:textoCurto()});
+      mostrar(`<b>Pronto.</b> Se você escolheu o ${canal==="whats"?"WhatsApp":"e-mail"} e enviou a mensagem, a ficha e os ${arquivos.length-1} documento(s) foram juntos. Se faltou algo, toque no botão de novo.`);
+      return;
+    }catch(e){ if(e.name==="AbortError"){mostrar("Envio cancelado. Toque no botão de novo quando quiser.");return;} }
   }
-  saidaEl.addEventListener("change",checkPrazo);
-
-  // progresso
-  var secs=[].slice.call(document.querySelectorAll("[data-sec]"));
-  function progress(){
-    var n=0;secs.forEach(function(s){
-      var any=[].some.call(s.querySelectorAll("input,select,textarea"),function(el){return el.type==="checkbox"?el.checked:el.value.trim()!=="";});
-      if(any)n++;});
-    document.getElementById("progtxt").textContent=n+" de "+secs.length+" partes preenchidas";
-    document.getElementById("fill").style.width=(n/secs.length*100)+"%";
+  /* computador ou navegador sem compartilhamento de arquivos */
+  baixar(pdf);
+  const a=anexos();
+  const passos=`<ol><li>A ficha foi baixada como <b>${esc(pdf.name)}</b> (veja a pasta Downloads).</li>
+   <li>Na conversa que abrir, anexe esse PDF${a.length?` e os ${a.length} documento(s) que você escolheu nesta página`:""}.</li><li>Envie a mensagem.</li></ol>`;
+  if(canal==="whats"){
+    const url=`https://wa.me/${DESTINO_WHATS}?text=${encodeURIComponent(textoCurto()+"\n\nVou anexar a ficha em PDF e os documentos nesta conversa.")}`;
+    mostrar(`<b>Quase lá.</b>${passos}<a href="${url}" target="_blank" rel="noopener">Abrir conversa no WhatsApp</a>`);
+    window.open(url,"_blank","noopener");
+  }else{
+    const url=`mailto:${DESTINO_EMAIL}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(textoCurto()+"\n\nSeguem em anexo a ficha em PDF e os documentos.")}`;
+    mostrar(`<b>Quase lá.</b>${passos}<a href="${url}">Abrir o e-mail</a><br>Se o e-mail não abrir, envie para <b>${DESTINO_EMAIL}</b>.`);
+    location.href=url;
   }
-
-  // rascunho no aparelho do cliente
-  function save(){try{var d={};f.querySelectorAll("input,select,textarea").forEach(function(el){if(!el.id&&el.type!=="checkbox")return;
-      var k=el.id||(el.closest("[data-group]").dataset.group+"|"+el.value);d[k]=el.type==="checkbox"?el.checked:el.value;});
-      localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
-  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
-      f.querySelectorAll("input,select,textarea").forEach(function(el){var k=el.id||(el.closest("[data-group]")?el.closest("[data-group]").dataset.group+"|"+el.value:null);
-        if(k&&k in d){if(el.type==="checkbox")el.checked=!!d[k];else el.value=d[k];}});}catch(e){}}
-  f.addEventListener("input",function(){progress();save();});
-  f.addEventListener("change",function(){progress();save();});
-  load();progress();checkPrazo();
-
-  // validação
-  function validate(){
-    var bad=[];
-    f.querySelectorAll("[required]").forEach(function(el){
-      var ok=el.type==="checkbox"?el.checked:el.value.trim()!=="";
-      if(el.id==="cpf"&&ok&&!cpfOk(el.value)){ok=false;}
-      el.classList.toggle("invalid",!ok);
-      if(!ok)bad.push(el);
-    });
-    var e=document.getElementById("formerr");
-    if(bad.length){
-      var cpfBad=bad.some(function(b){return b.id==="cpf"&&b.value.trim();});
-      e.textContent=(cpfBad?"O CPF parece estar errado. ":"")+"Faltam "+bad.length+" campo(s) obrigatório(s), marcados em vermelho.";
-      e.hidden=false;bad[0].focus();bad[0].scrollIntoView({block:"center"});return false;}
-    e.hidden=true;return true;
-  }
-
-  // monta a mensagem
-  function build(){
-    var L=["*FICHA DE INFORMAÇÕES*",""];
-    secs.forEach(function(s){
-      var title=s.querySelector("h2").textContent.replace(/^\d+/,"").trim();
-      if(title==="Confirmação")return;
-      var lines=[];
-      s.querySelectorAll("input:not([type=checkbox]),select,textarea").forEach(function(el){
-        var v=el.value.trim();if(!v)return;
-        if(el.type==="date")v=br(v);
-        lines.push(el.tagName==="TEXTAREA"?"*"+el.name+":*\n"+v:"*"+el.name+":* "+v);
-      });
-      s.querySelectorAll("[data-group]").forEach(function(g){
-        var c=[].slice.call(g.querySelectorAll("input:checked")).map(function(i){return i.value;});
-        if(c.length)lines.push("*"+g.dataset.group+":* "+c.join("; "));
-      });
-      if(lines.length){L.push("— "+title.toUpperCase()+" —");L=L.concat(lines);L.push("");}
-    });
-    if(!prazo.hidden)L.push("⚠ "+prazo.textContent,"");
-    L.push("Declaro que as informações são verdadeiras e autorizo o uso dos dados para análise do meu caso (LGPD).");
-    return L.join("\n");
-  }
-
-  var review=document.getElementById("review");
-  document.getElementById("go").addEventListener("click",function(){
-    if(!validate())return;
-    var txt=build();
-    document.getElementById("msg").textContent=txt;
-    document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);
-    review.classList.add("on");review.scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  document.getElementById("edit").addEventListener("click",function(){review.classList.remove("on");window.scrollTo({top:0,behavior:"smooth"});});
-  document.getElementById("copy").addEventListener("click",function(){
-    var txt=document.getElementById("msg").textContent, ok=document.getElementById("copied");
-    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("msg"));var s=getSelection();s.removeAllRanges();s.addRange(r);
-      ok.textContent="Texto selecionado. Use “Copiar” do seu celular e cole no WhatsApp do escritório.";ok.hidden=false;}
-    try{navigator.clipboard.writeText(txt).then(function(){ok.textContent="Texto copiado. Cole na conversa do WhatsApp com o escritório.";ok.hidden=false;},sel);}catch(e){sel();}
-  });
-})();
+}
+document.getElementById("btWhats").onclick=()=>enviar("whats");
+document.getElementById("btEmail").onclick=()=>enviar("email");
+document.getElementById("btPdf").onclick=()=>{ if(!validar())return; baixar(gerarPDF()); mostrar("A ficha em PDF foi baixada para o seu aparelho."); };
+document.getElementById("btLimpar").onclick=()=>{
+  mostrar(`Apagar tudo o que foi preenchido? <button type="button" id="simLimpar" style="margin-left:.5rem;background:var(--alerta);color:#fff;padding:.5rem 1rem;min-height:auto">Sim, apagar</button>`);
+  document.getElementById("simLimpar").onclick=()=>{ try{localStorage.removeItem(CHAVE)}catch(e){} location.reload(); };
+};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-(function(){
-  var OFF={nome:"JOSUALDO VASCONCELOS",sub:"Escritório de Advocacia · OAB/PE 58.977",end:"Av. Aurora Messias, 342 – Janga, Paulista/PE · CEP 53439-370",fone:"(81) 98615-2457",email:"advogado.josualdovasconcelos@gmail.com"};
-  var NAVY=[28,47,94],GOLD=[195,154,46],INK=[22,32,58],MUTED=[90,98,118],SOFT=[230,234,243];
-  var logo=null,pdfBlob=null,pdfName="Ficha_de_Informacoes.pdf";
-  fetch("logo.jpg").then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onload=function(){logo=fr.result;};fr.readAsDataURL(b);}).catch(function(){});
-
-  function br(d){if(!d)return "";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
-  function clean(t){return String(t).replace(/[^\u0000-ÿ–—‘’“”•…]/g,"");}
-  function slug(t){return (t||"cliente").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40);}
-
-  function collect(){
-    var out=[];
-    document.querySelectorAll("[data-sec]").forEach(function(s){
-      var title=s.querySelector("h2").textContent.replace(/^\d+/,"").trim();
-      if(title==="Confirmação")return;
-      var num=(s.querySelector("h2 .n")||{}).textContent||"";
-      var rows=[];
-      s.querySelectorAll("input:not([type=checkbox]),select,textarea").forEach(function(el){
-        var v=el.value.trim();if(!v)return;if(el.type==="date")v=br(v);
-        rows.push({l:el.name,v:v,long:el.tagName==="TEXTAREA"});
-      });
-      s.querySelectorAll("[data-group]").forEach(function(g){
-        var c=[].slice.call(g.querySelectorAll("input:checked")).map(function(i){return i.value;});
-        if(c.length)rows.push({l:g.dataset.group,v:c.join("; "),list:c});
-      });
-      var MAP={"Seus dados":"Dados do cliente","Sua história":"Relato do cliente","Documentos que você tem":"Documentos que o cliente possui"};out.push({n:num,t:MAP[title]||title,rows:rows});
-    });
-    return out;
-  }
-
-  function makePDF(){
-    var J=window.jspdf.jsPDF, doc=new J({unit:"mm",format:"a4"});
-    var W=210,H=297,M=16,y=0,CW=W-2*M;
-    var nome=(document.getElementById("nome").value||"").trim();
-    var now=new Date(), quando=now.toLocaleDateString("pt-BR")+" às "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-    function header(first){
-      if(logo){try{doc.addImage(logo,"JPEG",M,8,first?22:14,first?22:14);}catch(e){}}
-      var x=M+(first?27:18);
-      doc.setTextColor.apply(doc,NAVY);doc.setFont("helvetica","bold");doc.setFontSize(first?14:11);doc.text(OFF.nome,x,first?15:13);
-      doc.setFont("helvetica","normal");doc.setFontSize(first?9:8);doc.setTextColor.apply(doc,MUTED);
-      doc.text(OFF.sub,x,first?20.5:17.5);
-      if(first){doc.text(OFF.end,x,25);doc.text("WhatsApp "+OFF.fone+"  ·  "+OFF.email,x,29.2);}
-      doc.setDrawColor.apply(doc,GOLD);doc.setLineWidth(0.8);var ly=first?34:25;doc.line(M,ly,W-M,ly);
-      y=ly+(first?9:8);
-    }
-    function ensure(h){if(y+h>H-18){doc.addPage();header(false);}}
-    header(true);
-    doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor.apply(doc,NAVY);
-    doc.text("FICHA DE INFORMAÇÕES",W/2,y,{align:"center"});y+=6;
-    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor.apply(doc,MUTED);
-    doc.text(clean("Cliente: "+(nome||"—")+"   ·   Preenchida em "+quando),W/2,y,{align:"center"});y+=8;
-
-    var prazo=document.getElementById("prazo");
-    if(prazo&&!prazo.hidden){
-      var pl=doc.splitTextToSize(clean(prazo.textContent),CW-8);var ph=pl.length*4.6+6;
-      ensure(ph);doc.setFillColor(253,243,226);doc.setDrawColor(154,91,7);doc.setLineWidth(0.4);doc.rect(M,y,CW,ph,"FD");
-      doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(122,70,0);doc.text(pl,M+4,y+5.2);y+=ph+5;
-    }
-
-    collect().forEach(function(sec){
-      if(!sec.rows.length)return;
-      ensure(16);
-      doc.setFillColor.apply(doc,SOFT);doc.rect(M,y,CW,7.5,"F");
-      doc.setFillColor.apply(doc,GOLD);doc.rect(M,y,1.4,7.5,"F");
-      doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor.apply(doc,NAVY);
-      doc.text(clean(sec.n+"   "+sec.t.toUpperCase()),M+4,y+5.2);y+=11;
-      sec.rows.forEach(function(r){
-        doc.setFontSize(9.5);
-        if(r.long){
-          var lines=doc.splitTextToSize(clean(r.v),CW);
-          ensure(10);
-          doc.setFont("helvetica","bold");doc.setTextColor.apply(doc,MUTED);doc.text(clean(r.l),M,y);y+=5;
-          doc.setFont("helvetica","normal");doc.setTextColor.apply(doc,INK);
-          lines.forEach(function(ln){ensure(5);doc.text(ln,M,y);y+=4.8;});
-          y+=2.5;
-        }else{
-          var LW=52, vx=M+LW+2, vw=CW-LW-2;
-          var val=r.list?r.list.map(function(i){return "• "+i;}).join("\n"):r.v;
-          var vl=doc.splitTextToSize(clean(val),vw);
-          var ll=doc.splitTextToSize(clean(r.l),LW);
-          var h=Math.max(vl.length,ll.length)*4.8;
-          ensure(h+2);
-          doc.setFont("helvetica","bold");doc.setTextColor.apply(doc,MUTED);doc.text(ll,M,y);
-          doc.setFont("helvetica","normal");doc.setTextColor.apply(doc,INK);doc.text(vl,vx,y);
-          y+=h+1.2;
-          doc.setDrawColor(225,229,238);doc.setLineWidth(0.2);doc.line(M,y-2.6,W-M,y-2.6);
-        }
-      });
-      y+=4;
-    });
-
-    var dec="Declaro que as informações acima são verdadeiras, dentro do que me lembro, e autorizo o escritório Josualdo Vasconcelos Advocacia a utilizar estes dados exclusivamente para analisar e conduzir o meu caso, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).";
-    var dl=doc.splitTextToSize(dec,CW);ensure(dl.length*4.8+22);
-    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor.apply(doc,NAVY);doc.text("DECLARAÇÃO",M,y);y+=6;
-    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor.apply(doc,INK);doc.text(dl,M,y);y+=dl.length*4.8+4;
-    doc.setTextColor.apply(doc,MUTED);doc.text(clean("Aceite eletrônico em "+quando+" — "+(nome||"cliente")),M,y);
-
-    var n=doc.getNumberOfPages();
-    for(var i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(210,214,224);doc.setLineWidth(0.3);doc.line(M,H-12,W-M,H-12);
-      doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor.apply(doc,MUTED);
-      doc.text("Ficha de Informações – Josualdo Vasconcelos Advocacia · "+OFF.fone,M,H-7.5);
-      doc.text("Página "+i+" de "+n,W-M,H-7.5,{align:"right"});}
-    pdfName="Ficha_"+slug(nome)+"_"+now.toISOString().slice(0,10)+".pdf";
-    return doc.output("blob");
-  }
-
-  var st=document.getElementById("st"), sendB=document.getElementById("sendpdf"), dlB=document.getElementById("dlpdf");
-  function say(t){st.textContent=t;st.hidden=false;}
-  function prepare(){
-    if(!window.jspdf){document.getElementById("pdfinfo").textContent="Não foi possível gerar o PDF. Verifique a internet e tente de novo.";return;}
-    try{pdfBlob=makePDF();}catch(e){document.getElementById("pdfinfo").textContent="Erro ao gerar o PDF.";return;}
-    document.getElementById("pdfname").textContent=pdfName;
-    document.getElementById("pdfinfo").textContent="PDF pronto · "+Math.max(1,Math.round(pdfBlob.size/1024))+" KB";
-    sendB.disabled=false;dlB.disabled=false;
-  }
-  function download(){
-    var u=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=u;a.download=pdfName;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(u);},4000);
-  }
-  document.getElementById("go").addEventListener("click",function(){
-    setTimeout(function(){if(document.getElementById("review").classList.contains("on")){sendB.disabled=true;dlB.disabled=true;st.hidden=true;
-      var tries=0;(function w(){if(logo||tries>15)prepare();else{tries++;setTimeout(w,150);}})();}},50);
-  });
-  dlB.addEventListener("click",function(){if(pdfBlob){download();say("PDF baixado. Anexe-o na conversa do escritório pelo clipe 📎 do WhatsApp.");}});
-  sendB.addEventListener("click",function(){
-    if(!pdfBlob)return;
-    var nome=(document.getElementById("nome").value||"").trim();
-    var file=new File([pdfBlob],pdfName,{type:"application/pdf"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:"Ficha de Informações",text:"Ficha de Informações – "+nome}).then(function(){
-        say("Pronto! Se escolheu a conversa do escritório, a ficha foi enviada. Obrigado.");
-      }).catch(function(e){if(e&&e.name==="AbortError")say("Envio cancelado. Toque no botão verde para tentar de novo.");else{download();say("O PDF foi baixado. Anexe-o na conversa do escritório pelo clipe 📎 do WhatsApp.");}});
-    }else{
-      download();
-      var t="Olá, Dr. Josualdo. Preenchi a Ficha de Informações e vou enviar o PDF em seguida. Nome: "+nome;
-      window.open("https://wa.me/5581986152457?text="+encodeURIComponent(t),"_blank","noopener");
-      say("O PDF foi baixado no seu aparelho. Na conversa do WhatsApp que abriu, toque no clipe 📎 e anexe o arquivo "+pdfName+".");
-    }
-  });
-})();
-</script>
-
-</body></html>
+</body>
+</html>
